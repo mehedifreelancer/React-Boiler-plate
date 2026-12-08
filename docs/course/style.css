@@ -46,8 +46,8 @@ html { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body {
   margin: 0;
   font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif;
-  font-size: 10.6pt;
-  line-height: 1.72;
+  font-size: 10pt;
+  line-height: 1.6;
   color: var(--ink);
   background: #fff;
 }
@@ -62,7 +62,7 @@ hr { border: 0; border-top: 1px solid var(--line); margin: 1.4em 0; }
 h1, h2, h3, h4 { font-family: 'Noto Sans', 'Noto Sans Bengali', sans-serif; line-height: 1.35; break-after: avoid; color: #141832; position: relative; }
 h1 { break-before: page; font-size: 22pt; margin: 0 0 0.3em; color: var(--brand); }
 h1 + p.subtitle { font-size: 11.5pt; color: var(--muted); margin-bottom: 1.4em; border-bottom: 2px solid var(--brand-soft); padding-bottom: 0.8em; }
-h2 { font-size: 14.5pt; margin: 1.6em 0 0.5em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
+h2 { font-size: 13.5pt; margin: 1.2em 0 0.45em; padding-bottom: 4px; border-bottom: 1px solid var(--line); }
 h3 { font-size: 12pt; margin: 1.3em 0 0.4em; color: #2a2f55; }
 h4 { font-size: 11pt; margin: 1em 0 0.3em; }
 
@@ -178,3 +178,26 @@ blockquote { margin: 0.8em 0; padding: 6px 14px; border-left: 4px solid #cecbf6;
 .page-break { break-after: page; }
 .keep { break-inside: avoid; }
 .notes { border: 1px dashed #c8ccd9; border-radius: 8px; height: 60mm; margin-top: 0.8em; padding: 8px 12px; color: #a2a7b8; font-size: 9pt; }
+
+/* ── v2: compact technical layout ── */
+.cards { display: grid; grid-template-columns: 1fr; gap: 0; margin: 0.6em 0 1em; border-top: 1px solid var(--line); }
+.cards.two { grid-template-columns: 1fr 1fr; column-gap: 18px; }
+.card { display: flex; gap: 12px; align-items: flex-start; padding: 10px 2px; border-bottom: 1px solid var(--line); break-inside: avoid; }
+.card .ico { flex: 0 0 46px; height: 46px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-weight: 800; font-size: 15pt; color: #fff; }
+.card .ico.redux { background: #764abc; }
+.card .ico.rtk { background: #5b3fa3; }
+.card .ico.thunk { background: #c26b0a; }
+.card .ico.saga { background: #6b9e3a; }
+.card .ico.rtkq { background: #0f6e8c; }
+.card .ico.ctx { background: #7a7f91; }
+.card h4 { margin: 0 0 2px; font-size: 11pt; }
+.card p { margin: 0; font-size: 9.6pt; color: #353a4d; }
+.rule { border: 2px solid var(--brand); border-radius: 12px; padding: 12px 16px 6px; margin: 0.8em 0 1.1em; background: #fbfbff; break-inside: avoid; }
+.rule > p:first-child { margin-top: 0; font-size: 12pt; color: var(--brand); }
+.file { display: inline-block; font-family: 'Noto Sans Mono', monospace; font-size: 8.6pt; background: #26215c; color: #fff; padding: 1px 8px; border-radius: 4px; margin: 2px 0 4px; }
+.step { display: flex; gap: 10px; align-items: baseline; margin: 1em 0 0.3em; break-after: avoid; }
+.step .n { flex: 0 0 26px; height: 26px; border-radius: 50%; background: var(--brand); color: #fff; font-weight: 800; display: flex; align-items: center; justify-content: center; font-size: 11pt; }
+.step .t { font-size: 12.5pt; font-weight: 700; color: #141832; }
+.mini { font-size: 9pt; color: var(--muted); }
+table.tight td, table.tight th { padding: 4px 7px; }
+figure svg .mono text { font-family: 'Noto Sans Mono', monospace; white-space: pre; }

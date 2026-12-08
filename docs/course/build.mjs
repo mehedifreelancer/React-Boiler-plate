@@ -1,5 +1,6 @@
-// Builds the Bangla Redux course PDF.
-//   chapters/*.md  →  dist/course.html  →  ../Redux-Course-Bangla.pdf
+// Builds the Bangla Redux course PDF. Two editions share style.css:
+//   node build.mjs      chapters/*.md     →  ../Redux-Course-Bangla.pdf     (JavaScript)
+//   node build.mjs ts   chapters-ts/*.md  →  ../Redux-Course-Bangla-TS.pdf  (TypeScript)
 // Two passes: the first render finds which page each heading lands on,
 // the second fills those page numbers into the table of contents.
 //
@@ -13,9 +14,15 @@ import { Marked } from 'marked';
 import hljs from 'highlight.js';
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
+const EDITIONS = {
+  js: { dir: 'chapters', html: 'course.html', pdf: 'Redux-Course-Bangla.pdf' },
+  ts: { dir: 'chapters-ts', html: 'course-ts.html', pdf: 'Redux-Course-Bangla-TS.pdf' },
+};
+const edition = EDITIONS[process.argv[2] ?? 'js'];
+if (!edition) throw new Error(`Unknown edition "${process.argv[2]}". Use: js | ts`);
 const DIST = join(ROOT, 'dist');
-const HTML_OUT = join(DIST, 'course.html');
-const PDF_OUT = resolve(ROOT, '..', 'Redux-Course-Bangla.pdf');
+const HTML_OUT = join(DIST, edition.html);
+const PDF_OUT = resolve(ROOT, '..', edition.pdf);
 const CHROME = process.env.CHROME || 'google-chrome';
 
 mkdirSync(DIST, { recursive: true });
@@ -49,8 +56,8 @@ const marked = new Marked({
   },
 });
 
-const files = readdirSync(join(ROOT, 'chapters')).filter((f) => f.endsWith('.md')).sort();
-const body = files.map((f) => marked.parse(readFileSync(join(ROOT, 'chapters', f), 'utf8'))).join('\n');
+const files = readdirSync(join(ROOT, edition.dir)).filter((f) => f.endsWith('.md')).sort();
+const body = files.map((f) => marked.parse(readFileSync(join(ROOT, edition.dir, f), 'utf8'))).join('\n');
 const css = readFileSync(join(ROOT, 'style.css'), 'utf8');
 
 function tocHtml(pages) {
