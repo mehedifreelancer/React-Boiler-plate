@@ -50,6 +50,10 @@ src/
 
 See **[docs/LEARNING_PATH.md](docs/LEARNING_PATH.md)** for exercises and "done when" checks.
 
+Full 7-day course in Bangla (printable PDF): **[docs/Redux-Course-Bangla.pdf](docs/Redux-Course-Bangla.pdf)**.
+Sources are in `docs/course/chapters/*.md`; rebuild with `cd docs/course && npm install && npm run build`
+(needs `google-chrome` and `pdftotext`).
+
 Each stage lives on its own git branch, started from the untouched boilerplate:
 
 ```bash
