@@ -1,3 +1,4 @@
+import { Link } from 'react-router-dom';
 import { formatPrice } from '../utils/format';
 
 export default function CartSummary({ totalCount, totalPrice, onClear }) {
@@ -12,9 +13,9 @@ export default function CartSummary({ totalCount, totalPrice, onClear }) {
         <span>Total</span>
         <span>{formatPrice(totalPrice)}</span>
       </div>
-      <button className="btn btn--primary btn--block" onClick={() => alert('Checkout is out of scope 🙂')}>
+      <Link to="/checkout" className="btn btn--primary btn--block">
         Checkout
-      </button>
+      </Link>
       <button className="btn btn--ghost btn--block" onClick={onClear}>
         Clear cart
       </button>

@@ -20,3 +20,20 @@ export async function apiGet(path, params) {
   }
   return res.json();
 }
+
+export async function apiPost(path, body, { token } = {}) {
+  const headers = { 'Content-Type': 'application/json' };
+  if (token) headers.Authorization = `Bearer ${token}`;
+
+  const res = await fetch(BASE_URL + path, {
+    method: 'POST',
+    headers,
+    body: JSON.stringify(body),
+  });
+  if (!res.ok) {
+    // DummyJSON sends { message } on 400/401, e.g. "Invalid credentials"
+    const data = await res.json().catch(() => null);
+    throw new Error(data?.message || `Request failed (${res.status}): ${path}`);
+  }
+  return res.json();
+}

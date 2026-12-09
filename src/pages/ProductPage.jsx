@@ -6,6 +6,8 @@ import QuantityControl from '../components/QuantityControl';
 import Loader from '../components/Loader';
 import ErrorMessage from '../components/ErrorMessage';
 import { formatPrice } from '../utils/format';
+import { incrementCountAction } from '../redux/reducers/cartReducer';
+import { useDispatch } from 'react-redux';
 
 export default function ProductPage() {
   const { id } = useParams();
@@ -21,6 +23,8 @@ export default function ProductPage() {
   const inCart = items.find((item) => item.id === product.id)?.quantity ?? 0;
   const images = product.images?.length ? product.images : [product.thumbnail];
   const outOfStock = product.stock <= 0;
+
+  const dispatch = useDispatch();
 
   return (
     <section>
@@ -66,7 +70,7 @@ export default function ProductPage() {
             <button
               className="btn btn--primary"
               disabled={outOfStock}
-              onClick={() => addToCart(product, quantity)}
+              onClick={() => dispatch(incrementCountAction())}
             >
               Add to cart
             </button>
@@ -77,3 +81,4 @@ export default function ProductPage() {
     </section>
   );
 }
+

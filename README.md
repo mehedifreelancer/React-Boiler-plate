@@ -16,7 +16,7 @@ npm run dev      # http://localhost:5173
 
 Install the **Redux DevTools** browser extension — it works automatically with `configureStore`.
 
-## The one rule: UI only talks to 3 hooks
+## The one rule: UI only talks to hooks
 
 Pages never import Redux. They call these hooks, and **only the hooks + `src/store/` change between stages**:
 
@@ -24,26 +24,41 @@ Pages never import Redux. They call these hooks, and **only the hooks + `src/sto
 |---|---|---|
 | `useProducts({ search })` | `{ products, status, error }` | HomePage |
 | `useProduct(id)` | `{ product, status, error }` | ProductPage |
-| `useCart()` | `{ items, totalCount, totalPrice, addToCart, removeFromCart, updateQuantity, clearCart }` | Header, ProductPage, CartPage |
+| `useCart()` | `{ items, totalCount, totalPrice, addToCart, removeFromCart, updateQuantity, clearCart }` | Header, ProductPage, CartPage, CheckoutPage |
+| `useAuth()` | `{ user, status, error, registered, signIn, signUp, signOut, clearError }` | SignInPage, SignUpPage, CheckoutPage |
+| `useCheckout()` | `{ status, error, order, placeOrder, resetCheckout }` | CheckoutPage |
 
 `status` is always one of `'idle' | 'loading' | 'succeeded' | 'failed'`.
 
-In this boilerplate, `useProducts`/`useProduct` use plain `useState` + `useEffect`, and `useCart` is a stub
-(it only logs a TODO warning, so the cart stays empty). That is your starting point.
+In this boilerplate, `useProducts`/`useProduct` use plain `useState` + `useEffect`, and `useCart`, `useAuth`,
+`useCheckout` are stubs (they only log a TODO warning). That is your starting point. Each stub's comment
+lists what the Redux version must do.
+
+Pages react to **state** (`user`, `registered`, `order`, `status`, `error`), not to a returned promise,
+so the same pages work with thunk **and** saga.
+
+| Route | Page | Notes |
+|---|---|---|
+| `/signin` | SignInPage | Real DummyJSON test login: `emilys` / `emilyspass` (`api/authApi.js` → `login`) |
+| `/signup` | SignUpPage | `register` → DummyJSON echoes the user back (it is not saved) |
+| `/checkout` | CheckoutPage | Contact + shipping form, delivery/payment options, product listing, totals (`utils/orderTotals.js`), `api/ordersApi.js` → `createOrder` |
+
+Form typing stays in local state (`hooks/useForm.js`); validation is pure functions in `utils/validation.js`.
 
 ## Folder map
 
 ```
 src/
-  api/          client.js (fetch wrapper), productsApi.js (getProducts, searchProducts, getProductById)
+  api/          client.js (apiGet, apiPost), productsApi.js, authApi.js (login, register), ordersApi.js (createOrder)
   store/        index.js (configureStore, placeholder reducer)
     slices/     ← your createSlice files go here
     sagas/      ← your sagas go here (stage 3)
-  hooks/        useProducts, useProduct, useCart  ← the only UI ↔ state seam
+  hooks/        useProducts, useProduct, useCart, useAuth, useCheckout  ← the only UI ↔ state seam
+                useForm (local form state, not Redux)
   components/   presentational, props only — don't need to touch
-  pages/        HomePage, ProductPage, CartPage, NotFoundPage
+  pages/        HomePage, ProductPage, CartPage, CheckoutPage, SignInPage, SignUpPage, NotFoundPage
   styles/       index.css
-  utils/        format.js
+  utils/        format.js, validation.js, orderTotals.js
 ```
 
 ## Learning stages

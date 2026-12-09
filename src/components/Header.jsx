@@ -1,8 +1,9 @@
 import { Link, NavLink } from 'react-router-dom';
-import useCart from '../hooks/useCart';
+import { useSelector } from "react-redux";
 
 export default function Header() {
-  const { totalCount } = useCart();
+    const cartedValue = useSelector((state) => state.initialCount);
+
 
   return (
     <header className="header">
@@ -16,9 +17,12 @@ export default function Header() {
           </NavLink>
           <NavLink to="/cart" className="header__cart">
             Cart
-            <span className="badge" aria-label={`${totalCount} items in cart`}>
-              {totalCount}
+            <span className="badge" aria-label={`${cartedValue} items in cart`}>
+              {cartedValue}
             </span>
+          </NavLink>
+          <NavLink to="/signin" className="header__signin">
+            Sign in
           </NavLink>
         </nav>
       </div>
